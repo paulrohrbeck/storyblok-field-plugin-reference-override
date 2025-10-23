@@ -1,0 +1,49 @@
+---
+import {
+  storyblokEditable,
+  type ISbStoryData,
+  type SbBlokData,
+} from "@storyblok/astro"
+import type {
+  FooterForm as FooterFormType,
+  Reference,
+} from "../../.storyblok/types/123456/storyblok-components"
+import FooterForm from "./FooterForm.astro"
+
+interface Props {
+  blok: Omit<Reference, "override"> &
+    SbBlokData & {
+      override: { fieldOverrides: { fieldName: string; value: string }[] }
+    }
+}
+
+const { blok } = Astro.props
+
+let content =
+  typeof blok.reference === "object"
+    ? (blok.reference as ISbStoryData)?.content
+    : null
+
+if (content && blok.override?.fieldOverrides.length > 0) {
+  blok.override.fieldOverrides
+    .filter((field) => field.fieldName)
+    .forEach((field) => {
+      if (typeof field.value === "string" && field.value.startsWith("{")) {
+        content[field.fieldName] = JSON.parse(field.value)
+      } else {
+        content[field.fieldName] = field.value
+      }
+    })
+}
+---
+
+<div {...storyblokEditable(blok)}>
+  {
+    content?.component === "FooterForm" && (
+      <FooterForm
+        blok={content as FooterFormType & SbBlokData}
+        notEditable={true}
+      />
+    )
+  }
+</div>

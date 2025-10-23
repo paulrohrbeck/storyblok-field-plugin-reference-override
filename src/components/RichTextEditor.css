@@ -1,0 +1,229 @@
+/* Storyblok-style RTE Editor */
+.rte {
+  border: 1px solid #dbdde2;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.rte__toolbar {
+  background: #f6f7f8;
+  border-bottom: 1px solid #dbdde2;
+  padding: 8px;
+}
+
+.rte__toolbar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.rte__header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rte-menu-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rte__menu-item {
+  position: relative;
+  margin-right: 2px;
+  padding: 2px;
+  color: #1b243f;
+  background-color: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.rte__menu-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rte__menu-item:hover,
+.rte__menu-item:focus,
+.rte__menu-item--active {
+  background: #ebecee;
+}
+
+.rte__menu-item--active {
+  background: #ebecee;
+}
+
+.separator {
+  width: 1px;
+  height: 16px;
+  background: #dbdde2;
+  margin: 0 4px;
+  border-style: hidden;
+}
+
+.separator--vertical {
+  width: 1px;
+  height: 16px;
+}
+
+.rte__content {
+  position: relative;
+}
+
+/* ProseMirror styling */
+.tiptap.ProseMirror {
+  padding: 12px;
+  min-height: 120px;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1b243f;
+}
+
+.tiptap.ProseMirror:focus {
+  outline: none;
+}
+
+.tiptap.ProseMirror p {
+  margin: 0 0 8px 0;
+}
+
+.tiptap.ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.tiptap.ProseMirror h1,
+.tiptap.ProseMirror h2,
+.tiptap.ProseMirror h3 {
+  margin: 0 0 12px 0;
+  font-weight: 700;
+  color: #1b243f;
+}
+
+.tiptap.ProseMirror h1 {
+  font-size: 18px;
+}
+
+.tiptap.ProseMirror h2 {
+  font-size: 16px;
+}
+
+.tiptap.ProseMirror h3 {
+  font-size: 14px;
+}
+
+.tiptap.ProseMirror ul,
+.tiptap.ProseMirror ol {
+  margin: 0 0 8px 0;
+  padding-left: 20px;
+}
+
+.tiptap.ProseMirror li {
+  margin: 0 0 4px 0;
+}
+
+.tiptap.ProseMirror blockquote {
+  margin: 0 0 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #dbdde2;
+  background: #f6f7f8;
+  font-style: italic;
+}
+
+.tiptap.ProseMirror code {
+  background: #f6f7f8;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 12px;
+}
+
+.tiptap.ProseMirror pre {
+  background: #f6f7f8;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0 0 8px 0;
+}
+
+.tiptap.ProseMirror pre code {
+  background: none;
+  padding: 0;
+}
+
+.tiptap.ProseMirror a {
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+.tiptap.ProseMirror a:hover {
+  color: #0052a3;
+}
+
+.tiptap.ProseMirror strong {
+  font-weight: 700;
+}
+
+.tiptap.ProseMirror em {
+  font-style: italic;
+}
+
+.tiptap.ProseMirror s {
+  text-decoration: line-through;
+}
+
+/* Placeholder styling */
+.tiptap.ProseMirror[data-placeholder]:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Icon styling */
+.sb-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}
+
+.sb-icon--lucide {
+  width: 16px;
+  height: 16px;
+}
+
+.lucide {
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .rte__toolbar {
+    padding: 6px;
+  }
+
+  .rte__menu-item {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rte__menu-item svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tiptap.ProseMirror {
+    min-height: 100px;
+    padding: 8px;
+    font-size: 13px;
+  }
+}

@@ -13,6 +13,13 @@
   },
   "dependencies": {
     "@storyblok/field-plugin": "1.7.0",
+    "@storyblok/richtext": "^3.8.2",
+    "@tiptap/extension-bubble-menu": "^3.7.2",
+    "@tiptap/extension-color": "^3.7.2",
+    "@tiptap/extension-link": "^3.7.2",
+    "@tiptap/extension-text-style": "^3.7.2",
+    "@tiptap/react": "^3.7.2",
+    "@tiptap/starter-kit": "^3.7.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

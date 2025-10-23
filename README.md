@@ -1,10 +1,24 @@
-# Storyblok Field Plugin in React
+# Storyblok Reference Override Plugin
 
-This React project is designed to function as a Storyblok field plugin application. It showcases some fundamental features for field plugins, including value updates, modal toggling, and asset selection. The primary goal of this starter is to provide developers with a clear blueprint for creating custom field plugins.
+This React project is a Storyblok field plugin that allows you to override specific fields of referenced components. It automatically detects Reference components in your story, resolves the referenced content, and provides a user-friendly interface to override individual fields while preserving the original structure.
 
-To remove the example code, simply delete the `src/components/` directory and alter the imports and returned `JSX` in `src/App.tsx`.
+## Features
 
-For those who prefer to work with JavaScript instead of TypeScript, they can rename src/App.tsx to src/App.jsx.
+- **Automatic Reference Detection**: Finds and resolves Reference components in your story
+- **Field Override Management**: Select and override specific fields from referenced content
+- **Rich Text Support**: Full rich text editing with TipTap editor that matches Storyblok's UI
+- **Smart Field Filtering**: Automatically filters out system fields and complex types
+- **Type-Aware Inputs**: Different input types based on field data (text, number, boolean, rich text)
+- **Component Information**: Passes through referenced component type and title so they can be used in the block preview
+
+## How It Works
+
+1. **Reference Detection**: The plugin automatically finds the `Reference` component where it's being used
+2. **Content Resolution**: Uses Storyblok's API to fetch the referenced content with all its fields
+3. **Field Selection**: Provides a dropdown to select which fields to override (filters out system fields)
+4. **Value Override**: Allows editing of selected fields with appropriate input types
+5. **Rich Text Editing**: Special handling for rich text fields with a full-featured editor
+6. **Data Storage**: Saves overrides along with component metadata for context
 
 ## Usage
 
@@ -28,47 +42,27 @@ Deploy the field plugin with the CLI. Issue a [personal access token](https://ap
 npm run deploy
 ```
 
-## Manifest File for Field Plugins
+## Technical Details
 
-The manifest file is a configuration that enhances the functionality of your field plugin. This JSON file, named `field-plugin.config.json` and located in your project's root folder, is optional but highly recommended.
+### Data Structure
 
-The manifest file allows you to configure [options](https://www.storyblok.com/docs/plugins/field-plugins/introduction#options) for your field plugin. When developing your field plugin with the [Sandbox](https://plugin-sandbox.storyblok.com/field-plugin/), the options are applied by default. Also, the deploy command automatically applies the options in production. So, you no longer need to configure the options manually.
+The plugin stores data in the following format:
 
-### Configuring a Manifest File
-
-The options list within the file `field-plugin.config.json` should consist of key-value objects representing the essential options required for your field plugin to function correctly, along with their corresponding values. This is an example of how it should be structured:
-
-```json
+```typescript
 {
-  "options": [
-    {
-      "name": "myPluginInitialValue",
-      "value": 100
-    }
-  ]
+  fieldOverrides: [
+    { fieldName: "title", value: "New Title", fieldType: "text" }
+  ],
+  referencedComponentType: "footer-form",
+  referencedTitle: "Global Footer Form"
 }
 ```
 
-Now, you just need to access these options in your code like in the example below:
+See the `ExampleReferenceComponent.astro` for an example of how it's being rendered.
 
-```js
-const { type, data, actions } = useFieldPlugin()
+### Supported Field Types
 
-console.log(data.options.myPluginInitialValue)
-```
-
-## Clean up the boilerplate
-
-To start from a blank state, remove the example component `<FieldPluginExample />` from `src/App.tsx` with `<FieldPlugin />`.
-
-## Continuous delivery
-
-Set up [continuous delivery](https://www.storyblok.com/docs/plugins/field-plugins/continuous-delivery) with the CLI. Define an environmental variable `STORYBLOK_PERSONAL_ACCESS_TOKEN`, and use the `--name` and `--skipPrompts` options as such:
-
-```shell
-npm run deploy --name $NAME --skipPrompts
-```
-
-## Design system
-
-[@storyblok/mui](https://www.npmjs.com/package/@storyblok/mui) contains components and a Storyblok theme for [MUI](https://mui.com/). To add it to this project, follow the instructions in the [README](https://github.com/storyblok/mui).
+- **Text**: Simple text inputs
+- **Number**: Number inputs with validation
+- **Boolean**: Checkbox inputs
+- **Rich Text**: Full-featured TipTap editor with Storyblok-compatible output
