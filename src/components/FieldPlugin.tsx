@@ -110,9 +110,11 @@ const FieldPlugin: FunctionComponent = () => {
 
   // Initialize field overrides from saved data
   useEffect(() => {
-    if (data?.content && !isInitialized) {
+    if (!isInitialized && data?.content !== undefined) {
+      // data.content is now available (could be object or undefined/null)
       if (
         typeof data.content === 'object' &&
+        data.content !== null &&
         'fieldOverrides' in data.content
       ) {
         const pluginContent = data.content as PluginContent
@@ -120,9 +122,10 @@ const FieldPlugin: FunctionComponent = () => {
         setReferencedComponentType(pluginContent.referencedComponentType)
         setReferencedTitle(pluginContent.referencedTitle)
       }
+      // Set initialized once we know the content state (even if it's empty)
       setIsInitialized(true)
     }
-  }, [data?.content, isInitialized])
+  }, [data?.content, data?.blockUid, isInitialized])
 
   // Set referenced component type and title when reference data is loaded
   useEffect(() => {
