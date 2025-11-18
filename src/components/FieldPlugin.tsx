@@ -246,9 +246,7 @@ const FieldPlugin: FunctionComponent = () => {
       {error && <div className="error">Error: {error}</div>}
 
       {!currentReference && (
-        <div className="error">
-          No Reference component found at this location.
-        </div>
+        <div className="error">Please select a reference.</div>
       )}
 
       {referenceData && (
